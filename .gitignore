@@ -1,0 +1,48 @@
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build outputs
+dist/
+build/
+out/
+coverage/
+*.log
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Editors/IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Compiled source
+*.class
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Package archives
+*.zip
+*.tar.gz
+*.rar
+
+# Other
+*.tmp
+*.bak

@@ -91,78 +91,93 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
-      <Header 
-        currentPage={currentView === 'detail' ? 'home' : currentView} 
-        onNavigate={handleNavigate} 
-      />
-      
-      <main className="flex-grow">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          {currentView === 'home' && (
-            <>
-              <div className="text-center mb-12">
-                <h1 className="text-4xl font-bold text-gray-900 mb-4">
-                  Discover Amazing Recipes
-                </h1>
-                <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                  Search thousands of recipes from around the world. Find your next favorite dish!
-                </p>
-              </div>
+    <div className="min-h-screen relative flex flex-col">
+      {/* Background Image with Blur Effect */}
+      <div className="fixed inset-0 z-0">
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat filter blur-sm scale-110"
+          style={{
+            backgroundImage: "url('/background.jpg')", 
+          }}
+        />
+        {/* Dark overlay for better text readability */}
+        <div className="absolute inset-0 bg-black/20" />
+      </div>
 
-              <SearchBar onSearch={searchRecipes} loading={loading} />
-
-              {loading && (
-                <div className="text-center py-12">
-                  <div className="text-lg text-gray-600">Searching for recipes...</div>
-                </div>
-              )}
-
-              {error && (
-                <div className="text-center py-12">
-                  <p className="text-red-600 text-lg">{error}</p>
-                </div>
-              )}
-
-              {!loading && !error && hasSearched && (
-                <RecipeList
-                  recipes={recipes}
-                  onSelectRecipe={handleSelectRecipe}
-                  favorites={favorites}
-                  onToggleFavorite={handleToggleFavorite}
-                />
-              )}
-
-              {!loading && !error && !hasSearched && (
-                <div className="text-center py-16">
-                  <p className="text-gray-500 text-lg">
-                    Start by searching for a recipe above!
+      {/* Content Container */}
+      <div className="relative z-10 min-h-screen flex flex-col">
+        <Header 
+          currentPage={currentView === 'detail' ? 'home' : currentView} 
+          onNavigate={handleNavigate} 
+        />
+        
+        <main className="flex-grow">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            {currentView === 'home' && (
+              <>
+                <div className="text-center mb-12">
+                  <h1 className="text-4xl font-bold text-white mb-4 drop-shadow-lg">
+                    Discover Amazing Recipes
+                  </h1>
+                  <p className="text-lg text-white/90 max-w-2xl mx-auto drop-shadow">
+                    Search thousands of recipes from around the world. Find your next favorite dish!
                   </p>
                 </div>
-              )}
-            </>
-          )}
 
-          {currentView === 'favorites' && (
-            <Favorites
-              favorites={favorites}
-              onSelectRecipe={handleSelectRecipe}
-              onToggleFavorite={handleToggleFavorite}
-            />
-          )}
+                <SearchBar onSearch={searchRecipes} loading={loading} />
 
-          {currentView === 'detail' && selectedRecipeId && (
-            <RecipeDetail
-              recipeId={selectedRecipeId}
-              onBack={handleBackToResults}
-              isFavorite={favorites.some(fav => fav.idMeal === selectedRecipeId)}
-              onToggleFavorite={(recipe) => handleToggleFavorite(recipe)}
-            />
-          )}
-        </div>
-      </main>
+                {loading && (
+                  <div className="text-center py-12">
+                    <div className="text-lg text-white drop-shadow">Searching for recipes...</div>
+                  </div>
+                )}
 
-      <Footer />
+                {error && (
+                  <div className="text-center py-12">
+                    <p className="text-red-200 text-lg bg-red-600/80 inline-block px-4 py-2 rounded-lg backdrop-blur-sm">{error}</p>
+                  </div>
+                )}
+
+                {!loading && !error && hasSearched && (
+                  <RecipeList
+                    recipes={recipes}
+                    onSelectRecipe={handleSelectRecipe}
+                    favorites={favorites}
+                    onToggleFavorite={handleToggleFavorite}
+                  />
+                )}
+
+                {!loading && !error && !hasSearched && (
+                  <div className="text-center py-16">
+                    <p className="text-white/80 text-lg drop-shadow">
+                      Start by searching for a recipe above!
+                    </p>
+                  </div>
+                )}
+              </>
+            )}
+
+            {currentView === 'favorites' && (
+              <Favorites
+                favorites={favorites}
+                onSelectRecipe={handleSelectRecipe}
+                onToggleFavorite={handleToggleFavorite}
+              />
+            )}
+
+            {currentView === 'detail' && selectedRecipeId && (
+              <RecipeDetail
+                recipeId={selectedRecipeId}
+                onBack={handleBackToResults}
+                isFavorite={favorites.some(fav => fav.idMeal === selectedRecipeId)}
+                onToggleFavorite={(recipe) => handleToggleFavorite(recipe)}
+              />
+            )}
+          </div>
+        </main>
+
+        <Footer />
+      </div>
     </div>
   );
 }
